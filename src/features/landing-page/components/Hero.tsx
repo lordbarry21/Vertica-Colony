@@ -26,15 +26,15 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-white pb-0 border-b border-warm-gray">
       
       {/* 1. Marquee Typography (The Hero IS the statement) */}
-      <div className="pt-24 lg:pt-32 pb-16 flex flex-col items-center justify-center">
-        <h1 className="font-display text-[12vw] leading-[0.85] font-black tracking-tighter text-slate-dark text-center uppercase break-words w-full px-4">
+      <div className="pt-28 pb-12 md:pt-32 md:pb-16 flex flex-col items-center justify-center">
+        <h1 className="font-display text-[17vw] sm:text-[14vw] md:text-[12vw] leading-[0.82] font-black tracking-tighter text-slate-dark text-center uppercase break-words w-full px-4 animate-fade-in-up">
           ONE STOP<br />
           GARMENT<br />
           <span className="text-primary italic pr-2">SOLUTION.</span>
         </h1>
         
         {/* Typographic link CTA (below fold hint) */}
-        <div className="mt-12 group cursor-pointer" onClick={() => handleScroll("portofolio")}>
+        <div className="mt-10 md:mt-12 group cursor-pointer animate-fade-in-up [animation-delay:200ms]" onClick={() => handleScroll("portofolio")}>
           <span className="text-xs font-bold uppercase tracking-widest text-slate-dark/60 group-hover:text-primary transition-colors flex items-center space-x-2">
             <span>Explore The Work</span>
             <svg className="w-4 h-4 transform group-hover:translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
