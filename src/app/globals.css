@@ -16,34 +16,49 @@
   --font-body: var(--font-inter), sans-serif;
 
   --animate-marquee: marquee 40s linear infinite;
-  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  
+  --animate-scroll-line: scroll-line 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
   @keyframes marquee {
     0% { transform: translateX(0%); }
     100% { transform: translateX(-50%); }
   }
 
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  @keyframes ken-burns {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
   }
+
+  @keyframes scroll-line {
+    0% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(400%); opacity: 0; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Micro-interactions: Active button click simulation */
+/* Ken Burns — hero image slow zoom */
+.animate-ken-burns {
+  animation: ken-burns 20s ease-out forwards;
+}
+
+/* Micro-interaction: button press */
 .btn-press:active {
   transform: scale(0.98);
   transition: transform 100ms ease;
 }
 
+/* Selection */
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
