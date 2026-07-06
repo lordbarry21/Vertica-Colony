@@ -1,100 +1,56 @@
 "use client";
 
-interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-}
-
-const TESTIMONIALS: Testimonial[] = [
-  {
-    quote: "Jersey futsal pesanan tim kami selesai lebih cepat dari estimasi. Warnanya tajam, bahannya adem banget buat lari, jahitan rapi. Temen-temen komunitas puas semua!",
-    author: "Rian Hidayat",
-    role: "Kapten",
-    company: "Tangerang United FC",
-  },
-  {
-    quote: "Pesan hoodie custom untuk seragam kantor 150 pcs, semua ukuran pas dan kualitas sablon plastisolnya tebal tapi tidak kaku. Komunikasi dengan admin sangat responsif.",
-    author: "Sarah Amalia",
-    role: "HR Manager",
-    company: "PT Solusi Sukses Abadi",
-  },
-  {
-    quote: "Sudah setahun lebih kerja sama sablon kaos untuk brand clothing lokal saya. Hasil sablon DTF dari Vertical Colony konsisten bagus dan tidak gampang retak setelah dicuci berkali-kali.",
-    author: "Budi Santoso",
-    role: "Founder",
-    company: "Apex Apparel Co.",
-  },
-];
+/* Hallmark · feature: T2 Logo wall hairline + T3 Single huge quote · Theme: Editorial · Differs from last: F1 Bento */
 
 const LOGOS = [
-  "RUNNERS.ID",
-  "TGR FUTSAL",
-  "APEX CLOTHING",
-  "PT INDO JAYA",
-  "UNIV. BANTEN",
-  "MATRIX ESPORTS"
+  "KEJURNAS",
+  "B2G PARTNER",
+  "ACCELERATOR",
+  "KANDANK IWAK",
+  "PEMDA",
+  "KOMUNITAS"
 ];
 
 export default function SocialProof() {
   return (
-    <section className="bg-white py-20 lg:py-28 border-b border-warm-gray">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        {/* Logos Grid */}
-        <div className="mb-20">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-dark/40 mb-8">
-            Dipercaya Oleh Berbagai Komunitas & Perusahaan
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center justify-items-center opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
-            {LOGOS.map((logo, idx) => (
-              <div 
-                key={idx} 
-                className="font-display text-lg lg:text-xl font-black tracking-tighter text-slate-dark select-none"
-              >
-                {logo}
-              </div>
-            ))}
-          </div>
+    <section className="bg-white">
+      
+      {/* T2 · Logo wall hairline */}
+      <div className="w-full border-b border-border-light overflow-hidden flex flex-wrap lg:flex-nowrap divide-x-0 lg:divide-x divide-y lg:divide-y-0 divide-border-light">
+        <div className="w-full lg:w-auto flex-shrink-0 flex items-center justify-center py-6 lg:py-10 px-8 bg-warm-gray">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-dark/50">Trusted By</span>
         </div>
-
-        {/* Testimonials Header */}
-        <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center space-x-2 mb-3">
-            <span className="h-px w-8 bg-primary"></span>
-            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-              Testimoni Klien
+        
+        {LOGOS.map((logo, idx) => (
+          <div 
+            key={idx} 
+            className="flex-1 min-w-[50%] sm:min-w-[33%] lg:min-w-0 py-8 lg:py-10 px-6 flex items-center justify-center transition-colors hover:bg-warm-gray group cursor-default"
+          >
+            <span className="font-display text-sm sm:text-base font-black tracking-[0.2em] text-slate-dark/30 uppercase group-hover:text-slate-dark transition-colors duration-300">
+              {logo}
             </span>
           </div>
-          <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-slate-dark sm:text-5xl">
-            Kata Mereka
-          </h2>
-        </div>
-
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {TESTIMONIALS.map((test, idx) => (
-            <div 
-              key={idx} 
-              className="flex flex-col justify-between p-8 bg-warm-gray border border-border-light rounded-sm relative"
-            >
-              {/* Quote Mark */}
-              <span className="absolute top-4 right-6 font-display text-6xl text-slate-dark/5 select-none">“</span>
-              
-              <p className="text-sm leading-relaxed text-slate-dark/80 italic relative z-10">
-                "{test.quote}"
-              </p>
-              
-              <div className="mt-8 border-t border-slate-dark/10 pt-4">
-                <p className="text-sm font-bold text-slate-dark uppercase">{test.author}</p>
-                <p className="text-xs text-slate-dark/50 mt-0.5">{test.role}, <span className="font-semibold">{test.company}</span></p>
-              </div>
-            </div>
-          ))}
-        </div>
-
+        ))}
       </div>
+
+      {/* T3 · Single huge quote */}
+      <div className="py-24 lg:py-40 px-6 lg:px-12 flex flex-col items-center justify-center text-center mx-auto max-w-6xl">
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-slate-dark uppercase leading-[1.1] font-black tracking-tight">
+          "Sebagai Official Jersey Partner untuk Kejuaraan Nasional, kualitas jahitan dan sublimasi Vertical Colony benar-benar <span className="text-primary italic">memenuhi standar tinggi</span> olahraga ekstrem."
+        </h2>
+        
+        <div className="mt-16 flex flex-col items-center">
+          <span className="h-12 w-px bg-primary mb-8"></span>
+          <p className="text-xs font-bold uppercase tracking-widest text-slate-dark">
+            Panitia Kejurnas Kab. Tangerang
+          </p>
+          <p className="text-[10px] uppercase tracking-widest text-slate-dark/50 mt-2">
+            Penyelenggara & Mitra Resmi
+          </p>
+        </div>
+      </div>
+
     </section>
   );
 }
+

@@ -21,7 +21,7 @@ export default function FloatingWhatsApp() {
 
   return (
     <a
-      href="https://wa.me/6281234567890?text=Halo%20Vertical%20Colony,%20saya%20ingin%20tanya%20mengenai%20custom%20jersey/clothing"
+      href="https://wa.me/6282299488829?text=Halo%20Vertical%20Colony,%20saya%20ingin%20tanya%20mengenai%20custom%20jersey/clothing"
       target="_blank"
       rel="noopener noreferrer"
       className="btn-press fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-[#20ba5a] focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"

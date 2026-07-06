@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 
+/* Hallmark · feature: F2 Sticky scroll stack · Theme: Editorial · Differs from last: F3 Tabular */
+
 interface PortfolioItem {
   id: string;
   title: string;
@@ -64,87 +66,78 @@ export default function Portfolio() {
     : PORTFOLIO_ITEMS.filter((item) => item.category === filter);
 
   return (
-    <section id="portofolio" className="bg-white py-20 lg:py-28 border-b border-warm-gray">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="portofolio" className="bg-white py-24 lg:py-32 border-b border-border-light relative">
+      <div className="mx-auto max-w-7xl px-6 lg:px-12 flex flex-col lg:flex-row gap-16 lg:gap-24 relative">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 lg:mb-16">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center space-x-2 mb-3">
-              <span className="h-px w-8 bg-primary"></span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Katalog Portofolio
-              </span>
-            </div>
-            <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-slate-dark sm:text-5xl">
-              Hasil Kerja Terbaru
-            </h2>
-            <p className="mt-4 text-base text-slate-dark/70">
-              Dokumentasi produksi nyata di workshop kami. Menjamin hasil yang presisi dan berkualitas tinggi untuk setiap pesanan.
-            </p>
+        {/* Left: Sticky Header & Filters */}
+        <div className="w-full lg:w-1/3 lg:sticky lg:top-32 h-fit">
+          <div className="inline-flex items-center space-x-2 mb-6">
+            <span className="h-px w-8 bg-primary"></span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
+              Katalog Portofolio
+            </span>
           </div>
+          <h2 className="font-display text-4xl lg:text-5xl font-black uppercase tracking-tight text-slate-dark mb-6">
+            Hasil Kerja <br className="hidden lg:block"/> Terbaru.
+          </h2>
+          <p className="text-sm text-slate-dark/70 mb-12">
+            Dokumentasi produksi nyata di workshop kami. Menjamin hasil yang presisi dan berkualitas tinggi untuk setiap pesanan.
+          </p>
 
-          {/* Filter Buttons */}
-          <div className="flex flex-wrap gap-2 mt-8 md:mt-0 border-b border-warm-gray md:border-none pb-4 md:pb-0">
+          <div className="flex flex-row lg:flex-col flex-wrap lg:flex-nowrap gap-4">
             {(["all", "jersey", "sablon", "apparel"] as const).map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`btn-press px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-200 border cursor-pointer rounded-sm ${
+                className={`text-left text-xs font-bold uppercase tracking-widest transition-colors ${
                   filter === cat
-                    ? "bg-slate-dark text-white border-slate-dark"
-                    : "bg-transparent text-slate-dark/70 border-slate-dark/10 hover:bg-warm-gray hover:text-slate-dark"
+                    ? "text-primary underline underline-offset-8 decoration-2 decoration-primary"
+                    : "text-slate-dark/40 hover:text-slate-dark"
                 }`}
               >
-                {cat === "all" ? "Semua" : cat === "sablon" ? "Sablon / DTF" : cat}
+                {cat === "all" ? "Semua Kategori" : cat === "sablon" ? "Sablon / DTF" : cat}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Portfolio Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {filteredItems.map((item) => (
-            <div 
-              key={item.id}
-              className="group relative h-96 w-full overflow-hidden bg-warm-gray border border-border-light rounded-sm shadow-sm"
+        {/* Right: Scrolling Stack */}
+        <div className="w-full lg:w-2/3 flex flex-col gap-12 lg:gap-20">
+          {filteredItems.map((item, idx) => (
+            <article 
+              key={item.id} 
+              className="group flex flex-col gap-6"
             >
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-w-7xl) 100vw, (max-w-5xl) 50vw, 33vw"
-              />
-              
-              {/* Overlapping Hover Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-dark/95 via-slate-dark/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 lg:p-8">
-                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 space-y-3">
-                  <div className="flex flex-wrap gap-1.5">
+              {/* Image Container */}
+              <div className="relative w-full aspect-[4/3] sm:aspect-video bg-warm-gray overflow-hidden border border-border-light">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                  sizes="(max-w-7xl) 100vw, 66vw"
+                />
+              </div>
+
+              {/* Meta data below image */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-border-light pb-4">
+                <div>
+                  <h3 className="font-display text-2xl font-black uppercase text-slate-dark group-hover:text-primary transition-colors">
+                    {item.title}
+                  </h3>
+                  <div className="flex gap-2 mt-2">
                     {item.tags.map((tag, i) => (
-                      <span key={i} className="text-[10px] font-bold uppercase tracking-wider bg-primary text-white px-2 py-0.5 rounded-sm">
-                        {tag}
+                      <span key={i} className="text-[10px] font-bold uppercase tracking-widest text-slate-dark/50">
+                        {tag}{i < item.tags.length - 1 ? " /" : ""}
                       </span>
                     ))}
                   </div>
-                  <h3 className="font-display text-xl font-bold uppercase text-white leading-tight">
-                    {item.title}
-                  </h3>
-                  <a
-                    href={`https://wa.me/6281234567890?text=Halo%20Vertical%20Colony,%20saya%20tertarik%20dengan%20produk%20portofolio%20${encodeURIComponent(item.title)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center text-xs font-semibold text-white hover:text-primary transition-colors mt-2"
-                  >
-                    Tanya Detail Produk
-                    <svg className="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                  </a>
+                </div>
+                <div className="mt-4 sm:mt-0 font-mono text-sm text-slate-dark/30 group-hover:text-primary transition-colors">
+                  0{idx + 1}
                 </div>
               </div>
-
-            </div>
+            </article>
           ))}
         </div>
 

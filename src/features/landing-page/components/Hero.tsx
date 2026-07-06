@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 
+/* Hallmark · macrostructure: Marquee Hero · Theme: Editorial · Differs from last: Custom bespoke */
+
 export default function Hero() {
   const handleScroll = (id: string) => {
     const element = document.getElementById(id);
@@ -10,87 +12,77 @@ export default function Hero() {
     }
   };
 
-  return (
-    <section className="relative overflow-hidden bg-white py-12 md:py-20 lg:py-24 border-b border-warm-gray">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-8">
-          
-          {/* Hero Left Content */}
-          <div className="flex flex-col justify-center space-y-8 text-left z-10">
-            <div className="inline-flex items-center space-x-2">
-              <span className="h-px w-8 bg-primary"></span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Tangerang Premium Konveksi & Sablon
-              </span>
-            </div>
-            
-            <h1 className="font-display text-5xl font-extrabold leading-none tracking-tight text-slate-dark sm:text-6xl md:text-7xl uppercase">
-              Premium Custom <br />
-              <span className="text-primary">Clothing & Printing</span>
-            </h1>
-            
-            <p className="max-w-lg text-base text-slate-dark/70 sm:text-lg leading-relaxed">
-              Konveksi dan sablon spesialis Jersey Full Printing, DTF, Sablon Manual, dan Cutting Polyflex. Menghadirkan kualitas apparel premium standar sportswear global untuk komunitas, brand, dan perusahaan Anda.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="https://wa.me/6281234567890?text=Halo%20Vertical%20Colony,%20saya%20ingin%20tanya%20mengenai%20custom%20jersey/clothing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-press flex h-14 items-center justify-center rounded-sm bg-primary px-8 text-sm font-bold uppercase tracking-wider text-white transition-all hover:bg-primary-hover shadow-lg"
-              >
-                Hubungi WhatsApp
-              </a>
-              <button
-                onClick={() => handleScroll("portofolio")}
-                className="btn-press flex h-14 items-center justify-center rounded-sm border border-slate-dark/20 bg-transparent px-8 text-sm font-bold uppercase tracking-wider text-slate-dark transition-all hover:bg-warm-gray cursor-pointer"
-              >
-                Lihat Portofolio
-              </button>
-            </div>
+  const images = [
+    "/images/dtf_press_action_1783329288459.png",
+    "/images/sports_team_huddle_1783329315831.png",
+    "/images/jersey_sublimation_printer_1783329277881.png",
+    "/images/premium_apparel_stack_1783329325535.png",
+    "/images/jersey-printing.png",
+    "/images/community-wearing-jerseys.png",
+    "/images/screen-printing.png"
+  ];
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-warm-gray">
-              <div>
-                <p className="font-display text-3xl font-bold text-slate-dark">100%</p>
-                <p className="text-xs text-slate-dark/60 uppercase tracking-wider mt-1">Premium Quality</p>
+  return (
+    <section className="relative overflow-hidden bg-white pb-0 border-b border-warm-gray">
+      
+      {/* 1. Marquee Typography (The Hero IS the statement) */}
+      <div className="pt-24 lg:pt-32 pb-16 flex flex-col items-center justify-center">
+        <h1 className="font-display text-[12vw] leading-[0.85] font-black tracking-tighter text-slate-dark text-center uppercase break-words w-full px-4">
+          ONE STOP<br />
+          GARMENT<br />
+          <span className="text-primary italic pr-2">SOLUTION.</span>
+        </h1>
+        
+        {/* Typographic link CTA (below fold hint) */}
+        <div className="mt-12 group cursor-pointer" onClick={() => handleScroll("portofolio")}>
+          <span className="text-xs font-bold uppercase tracking-widest text-slate-dark/60 group-hover:text-primary transition-colors flex items-center space-x-2">
+            <span>Explore The Work</span>
+            <svg className="w-4 h-4 transform group-hover:translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      {/* 2. Below the statement: Continuous Photographic Marquee */}
+      <div className="relative w-full overflow-hidden bg-slate-dark py-8 border-t border-slate-dark/10 flex">
+        {/* We animate this inner wrapper which contains two identical sets */}
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          
+          {/* First Set */}
+          <div className="flex space-x-6 px-3">
+            {images.map((img, idx) => (
+              <div key={`img1-${idx}`} className="relative h-72 w-80 sm:h-96 sm:w-[28rem] rounded-md overflow-hidden flex-shrink-0 cursor-ew-resize shadow-2xl">
+                <Image 
+                  src={img} 
+                  alt="Vertical Colony Production" 
+                  fill 
+                  className="object-cover hover:scale-105 transition-transform duration-700" 
+                  sizes="(max-w-768px) 320px, 448px"
+                />
               </div>
-              <div>
-                <p className="font-display text-3xl font-bold text-slate-dark">5000+</p>
-                <p className="text-xs text-slate-dark/60 uppercase tracking-wider mt-1">Produk Selesai</p>
-              </div>
-              <div>
-                <p className="font-display text-3xl font-bold text-slate-dark">Tangerang</p>
-                <p className="text-xs text-slate-dark/60 uppercase tracking-wider mt-1">Workshop Fisik</p>
-              </div>
-            </div>
+            ))}
           </div>
 
-          {/* Hero Right Media / Image */}
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="relative h-[400px] w-full max-w-[450px] overflow-hidden rounded-sm bg-warm-gray sm:h-[500px] shadow-2xl transition-transform duration-700 hover:scale-[1.02]">
-              <Image
-                src="/images/jersey-custom-design.png"
-                alt="Premium Custom Jersey Design by Vertical Colony"
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-w-7xl) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-              
-              {/* Overlapping floating card */}
-              <div className="absolute bottom-6 left-6 right-6 bg-white p-4 shadow-xl border-l-4 border-primary">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-primary">Jersey Full Printing</p>
-                <h3 className="font-display text-lg font-bold text-slate-dark uppercase mt-0.5">Dry-Fit Premium Material</h3>
-                <p className="text-xs text-slate-dark/60 mt-1">Nyaman, cepat menyerap keringat, warna tajam anti luntur.</p>
+          {/* Second Set (Duplicate for seamless loop) */}
+          <div className="flex space-x-6 px-3">
+            {images.map((img, idx) => (
+              <div key={`img2-${idx}`} className="relative h-72 w-80 sm:h-96 sm:w-[28rem] rounded-md overflow-hidden flex-shrink-0 cursor-ew-resize shadow-2xl">
+                <Image 
+                  src={img} 
+                  alt="Vertical Colony Production" 
+                  fill 
+                  className="object-cover hover:scale-105 transition-transform duration-700" 
+                  sizes="(max-w-768px) 320px, 448px"
+                />
               </div>
-            </div>
+            ))}
           </div>
 
         </div>
       </div>
+
     </section>
   );
 }
+
