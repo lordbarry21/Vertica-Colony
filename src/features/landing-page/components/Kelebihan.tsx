@@ -11,23 +11,28 @@ interface Feature {
 const FEATURES: Feature[] = [
   {
     title: "One-Stop Solution",
-    description: "Klien tidak perlu repot memecah vendor. Dari pembelian bahan, desain, potong, sablon/printing, hingga jahit, semuanya selesai terintegrasi di satu atap.",
+    description: "Dari penyediaan katun combed reaktif premium, cetak sublimasi digital, penyablonan manual/DTF, jahit konveksi, hingga quality control, diselesaikan terintegrasi satu atap di workshop Tangerang.",
     specs: "In-house production",
   },
   {
     title: "Standar Kejurnas",
-    description: "Bahan yang kami gunakan telah teruji di lapangan olahraga ekstrem/kompetitif. Menggunakan material unggulan seperti Dry-fit antibakteri dan Katun Combed.",
-    specs: "Premium fabrics",
+    description: "Official partner jersey Kejuaraan Nasional Kab. Tangerang. Menggunakan bahan poliester sublimasi berpori ekstra (quick-dry) untuk ketahanan performa tinggi.",
+    specs: "Official Partner",
   },
   {
-    title: "Teknologi & SDM",
-    description: "Kami menggabungkan presisi mesin DTF & sublimasi modern berskala besar dengan keahlian SDM sablon manual plastisol konvensional yang terampil.",
-    specs: "Tech + Artisan",
+    title: "Fleksibilitas Teknologi",
+    description: "Menggabungkan seni sablon manual tinta plastisol PVC (proses kurasi suhu 160°C) dengan otomatisasi digital DTF (Direct Transfer Film) bebas Minimum Order Quantity (MOQ).",
+    specs: "Hybrid Tech",
   },
   {
-    title: "Layanan Desain",
-    description: "Masih ragu dengan konsep desain baju Anda? Desainer profesional kami siap membantu mengarahkan dan memoles ide pakaian custom Anda.",
-    specs: "Free consultation",
+    title: "Proteksi Legal HKI",
+    description: "Merek VERTICAL COLONY terdaftar resmi di DJKI Kemenkumham RI (No. Permohonan DID2021073370) Kelas 25 (Apparel) & Kelas 40 (Jasa Maklon/Cetak), menjamin orisinalitas vendor.",
+    specs: "DJKI Registered",
+  },
+  {
+    title: "Brand Accelerator",
+    description: "Memfasilitasi clothing brand lokal rintisan dengan penyediaan bahan setengah jadi seperti lembaran film DTF A3/A4 dan jasa maklon jahit potong berbiaya efisien.",
+    specs: "Wholesale Support",
   },
 ];
 

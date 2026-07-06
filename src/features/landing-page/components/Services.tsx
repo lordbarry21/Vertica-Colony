@@ -37,11 +37,14 @@ export default function Services() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
             </div>
             <div className="relative z-10">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-primary bg-slate-dark/80 px-2.5 py-1 rounded-sm inline-block mb-3">
+                Mulai Rp 90.000 / Pcs
+              </span>
               <h3 className="font-display text-3xl font-bold uppercase text-white mb-2">Jersey Full Printing</h3>
               <p className="text-sm text-white/80 max-w-sm mb-6">
-                Layanan unggulan spesialis custom sportswear. Menggunakan teknik print & press berteknologi tinggi untuk warna tajam anti-luntur standar Kejurnas.
+                Spesialis esport & custom sportswear (nama, logo tim, nomor, sponsor) berteknologi sublimasi digital 200°C. Tersedia juga jersey hunt berburu khusus.
               </p>
-              <a href="https://wa.me/6282299488829?text=Halo" target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-widest text-white underline underline-offset-4 hover:text-primary transition-colors">
+              <a href="https://wa.me/6282299488829?text=Halo%20Vertical%20Colony,%20saya%20tertarik%20pesan%20Jersey%20Full%20Printing" target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-widest text-white underline underline-offset-4 hover:text-primary transition-colors">
                 Pesan Sekarang →
               </a>
             </div>
@@ -58,12 +61,17 @@ export default function Services() {
               />
             </div>
             <div className="relative z-10 flex flex-col h-full justify-between">
-              <h3 className="font-display text-2xl font-bold uppercase text-white">Sablon Multi-Teknik</h3>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-dark bg-white px-2 py-0.5 rounded-sm inline-block mb-3">
+                  Rp 55K - Rp 60K
+                </span>
+                <h3 className="font-display text-2xl font-bold uppercase text-white">Sablon Multi-Teknik</h3>
+              </div>
               <div>
                 <p className="text-sm text-white/80 mb-6">
-                  DTF presisi full color & Plastisol manual awet khas distro.
+                  Sablon manual plastisol PVC (kurasi 160°C) massal Rp 55.000/pcs (min. selusin). Sablon kaos satuan DTF premium Rp 60.000/pcs.
                 </p>
-                <a href="https://wa.me/6282299488829?text=Halo" target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-widest text-white hover:text-primary transition-colors">
+                <a href="https://wa.me/6282299488829?text=Halo%20Vertical%20Colony,%20saya%20tertarik%20dengan%20Sablon%20Multi-Teknik" target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-widest text-white hover:text-primary transition-colors">
                   Detail →
                 </a>
               </div>
@@ -83,23 +91,28 @@ export default function Services() {
             </div>
             <div className="relative z-10 flex flex-col h-full justify-center group-hover:text-white transition-colors duration-500">
               <h3 className="font-display text-xl font-bold uppercase text-slate-dark group-hover:text-white mb-2">Konveksi Apparel</h3>
-              <p className="text-xs text-slate-dark/70 group-hover:text-white/80">Kemeja, Jaket, Hoodie, Sweater dengan jahitan standar distro.</p>
+              <p className="text-xs text-slate-dark/70 group-hover:text-white/80">Custom Kemeja PDL/PDH, Jaket, Hoodie, dan Sweater presisi bordir komputer.</p>
             </div>
           </article>
 
-          {/* 4. Stat Block (span-1x1) */}
-          <article className="col-span-1 row-span-1 bg-primary border border-primary rounded-sm p-6 flex flex-col justify-center items-center text-center shadow-sm">
-            <span className="font-display text-5xl font-black text-white">B2B</span>
-            <span className="text-xs font-bold uppercase tracking-widest text-white/90 mt-2">Trusted Vendor</span>
+          {/* 4. Blank Apparel / Kaos Polos (span-1x1) */}
+          <article className="col-span-1 row-span-1 bg-white border border-border-light rounded-sm p-6 flex flex-col justify-center shadow-sm hover:bg-slate-dark hover:text-white group transition-colors duration-300">
+            <span className="font-display text-[9px] font-bold uppercase tracking-widest text-primary mb-2">Blank Apparel</span>
+            <h3 className="font-display text-lg font-bold uppercase text-slate-dark group-hover:text-white mb-1">Kaos Polos</h3>
+            <p className="text-xs text-slate-dark/60 group-hover:text-white/70 mb-3">Cotton Combed 30s Reaktif murni tropical grade.</p>
+            <span className="font-mono text-xs font-bold text-slate-dark group-hover:text-white">Rp 33.000 - Rp 34.000</span>
           </article>
 
           {/* 5. Jasa Makloon (span-2x1) */}
           <article className="col-span-1 md:col-span-2 lg:col-span-2 row-span-1 bg-white border border-border-light rounded-sm p-6 flex flex-col justify-center shadow-sm hover:shadow-xl transition-all duration-300">
             <div className="flex items-center justify-between">
               <div className="max-w-md">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-primary bg-warm-gray px-2 py-0.5 rounded-sm inline-block mb-2">
+                  Rp 15.000 / Lembar A3/A4
+                </span>
                 <h3 className="font-display text-2xl font-bold uppercase text-slate-dark mb-2">Jasa Makloon (Print & Press)</h3>
                 <p className="text-sm text-slate-dark/70">
-                  Bertindak sebagai Brand Accelerator bagi clothing brand lokal tanpa fasilitas produksi mandiri. White-label production untuk B2B.
+                  Akselerator brand clothing lokal. Jasa cetak lembaran film DTF siap press tanpa beban inventaris gudang besar.
                 </p>
               </div>
               <div className="hidden sm:block h-24 w-24 relative rounded-full overflow-hidden border border-border-light grayscale">
